@@ -19,7 +19,7 @@ classifiers = [
     "Private :: Do Not Upload",
 ]
 dependencies = [
-    "fastapi>=0.115.0",
+    "fastapi>=0.165.0",
     "uvicorn>=0.54.0",
     "sqlmodel>=0.0.50",
     "pydantic[email]>=2.14.4",
