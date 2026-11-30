@@ -58,7 +58,7 @@
     "@ai-sdk/react": "^4.0.183",
     "@shadcn/react": "^0.3.1",
     "@vgpu/wgsl": "^0.6.0",
-    "ai": "^7.0.179",
+    "ai": "^7.0.182",
     "axios": "^1.21.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
