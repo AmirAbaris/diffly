@@ -1,7 +1,7 @@
 """Add CSHARP value to language enum.
 
-Revision ID: 0011_add_csharp_language
-Revises: 0010_coach_threads
+Revision ID: 0012_add_csharp_language
+Revises: 0011_user_leaderboard_opt_out
 Create Date: 2026-11-27 00:00:00.000000
 
 """
@@ -14,8 +14,8 @@ from alembic import op
 
 
 # revision identifiers, used by Alembic.
-revision: str = "0011_add_csharp_language"
-down_revision: str | Sequence[str] | None = "0010_coach_threads"
+revision: str = "0012_add_csharp_language"
+down_revision: str | Sequence[str] | None = "0011_user_leaderboard_opt_out"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
@@ -40,7 +40,7 @@ def downgrade() -> None:
     count = result.scalar() if result is not None else 0
     if count and count > 0:
         raise RuntimeError(
-            f"Cannot downgrade 0011_add_csharp_language while {count} challenges "
+            f"Cannot downgrade 0012_add_csharp_language while {count} challenges "
             "still use language='CSHARP'. Remove those rows first."
         )
     # PostgreSQL cannot drop enum values in place without recreating the type.

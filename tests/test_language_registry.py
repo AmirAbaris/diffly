@@ -23,15 +23,15 @@ from backend.models.languages import (
 )
 
 
-def _load_migration_0011():
+def _load_migration_0012():
     migration_path = (
         Path(__file__).resolve().parents[1]
         / "alembic"
         / "versions"
-        / "0011_add_csharp_language.py"
+        / "0012_add_csharp_language.py"
     )
     spec = importlib.util.spec_from_file_location(
-        "migration_0011_add_csharp_language", migration_path
+        "migration_0012_add_csharp_language", migration_path
     )
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -115,10 +115,10 @@ def test_generate_custom_request_description_includes_all_manifest_languages():
         assert spec.id in description
 
 
-def test_migration_0011_upgrade_postgresql_executes_alter_type_in_autocommit():
-    migration = _load_migration_0011()
-    assert migration.revision == "0011_add_csharp_language"
-    assert migration.down_revision == "0010_coach_threads"
+def test_migration_0012_upgrade_postgresql_executes_alter_type_in_autocommit():
+    migration = _load_migration_0012()
+    assert migration.revision == "0012_add_csharp_language"
+    assert migration.down_revision == "0011_user_leaderboard_opt_out"
 
     events: list[str] = []
 
@@ -150,8 +150,8 @@ def test_migration_0011_upgrade_postgresql_executes_alter_type_in_autocommit():
     ]
 
 
-def test_migration_0011_upgrade_sqlite_is_noop():
-    migration = _load_migration_0011()
+def test_migration_0012_upgrade_sqlite_is_noop():
+    migration = _load_migration_0012()
     fake_bind = MagicMock()
     fake_bind.dialect.name = "sqlite"
 
@@ -164,8 +164,8 @@ def test_migration_0011_upgrade_sqlite_is_noop():
     mock_execute.assert_not_called()
 
 
-def test_migration_0011_downgrade_blocks_when_csharp_rows_exist():
-    migration = _load_migration_0011()
+def test_migration_0012_downgrade_blocks_when_csharp_rows_exist():
+    migration = _load_migration_0012()
 
     fake_ctx = MagicMock()
     fake_ctx.as_sql = False
