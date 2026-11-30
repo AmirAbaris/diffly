@@ -3,17 +3,19 @@
 import * as React from "react"
 import Link from "next/link"
 import { DifflyLogo } from "@/components/brand/diffly-logo"
-import { GitHubIcon } from "@/components/brand/github-icon"
+import { GitHubRepoLink } from "@/components/layout/github-repo-link"
 import { NavStats } from "@/components/layout/nav-stats"
 import { UserNav } from "@/components/layout/user-nav"
-import { Button } from "@/components/ui/button"
+import type { GitHubRepoStars } from "@/lib/github/repo-stars"
 import { cn } from "@/lib/utils"
 
 export interface NavbarProps {
   className?: string
+  githubStars?: GitHubRepoStars
+  githubAction?: React.ReactNode
 }
 
-export function Navbar({ className }: NavbarProps) {
+export function Navbar({ className, githubStars, githubAction }: NavbarProps) {
   return (
     <header
       data-testid="navbar"
@@ -71,22 +73,7 @@ export function Navbar({ className }: NavbarProps) {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <NavStats />
           <div className="hidden h-4 w-px bg-border sm:block" />
-          <Button
-            asChild
-            variant="ghost"
-            size="icon-sm"
-            className="hidden text-muted-foreground hover:text-foreground sm:inline-flex"
-          >
-            <a
-              href="https://github.com/AmirAbaris/diffly/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Diffly source code on GitHub"
-              data-testid="navbar-github-link"
-            >
-              <GitHubIcon className="size-4" />
-            </a>
-          </Button>
+          {githubAction ?? <GitHubRepoLink stars={githubStars} />}
           <UserNav />
         </div>
       </div>
