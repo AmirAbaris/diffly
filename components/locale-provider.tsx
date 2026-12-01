@@ -4,12 +4,11 @@ import { useRouter } from "next/navigation"
 import * as React from "react"
 import {
   LocaleContextProvider,
-  setUiLocale,
-  syncLocaleDocument,
   useUiLocale,
   type LocaleApi,
 } from "@/hooks/use-ui-locale"
 import { readUiLocaleCookie, type UiLocale } from "@/lib/i18n/locale"
+import { setUiLocale, syncLocaleDocument } from "@/lib/i18n/locale-store"
 import { translate } from "@/lib/i18n/translate"
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {

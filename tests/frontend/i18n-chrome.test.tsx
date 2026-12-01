@@ -1,9 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it } from "vitest"
-import { LanguageSwitcher } from "@/components/i18n/language-switcher"
 import { ChallengeEnglishZone } from "@/components/i18n/challenge-english-zone"
-import { setUiLocale } from "@/hooks/use-ui-locale"
+import { LanguageSwitcher } from "@/components/i18n/language-switcher"
 import { UI_LOCALE_COOKIE } from "@/lib/i18n/locale"
 
 afterEach(() => {
@@ -48,7 +47,5 @@ describe("LanguageSwitcher", () => {
       "data-state",
       "on"
     )
-
-    setUiLocale("en")
   })
 })
