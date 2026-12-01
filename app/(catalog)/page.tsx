@@ -2,7 +2,7 @@ import { readdir } from "node:fs/promises"
 import path from "node:path"
 import type { Metadata } from "next"
 import { LandingPage } from "@/components/landing/landing-page"
-import { buildLandingFacts, LANDING_INTRO } from "@/lib/landing/facts"
+import { buildLandingHero, LANDING_INTRO } from "@/lib/landing/hero"
 import { CHALLENGE_LANGUAGES } from "@/lib/languages/registry"
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default async function RootPage() {
 
   return (
     <LandingPage
-      facts={buildLandingFacts({
+      hero={buildLandingHero({
         challengeCount,
         languageCount: CHALLENGE_LANGUAGES.length,
       })}

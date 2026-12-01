@@ -13,6 +13,8 @@ export default defineConfig({
       "node_modules",
       ".next",
       ".venv",
+      ".arena/**",
+      ".pnpm-store/**",
       "tests/**/test_*.py",
       "tests/e2e/**",
     ],
