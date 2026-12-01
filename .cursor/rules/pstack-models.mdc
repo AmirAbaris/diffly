@@ -6,14 +6,15 @@ alwaysApply: true
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
 # Cloud and hosted agents do not have ~/.cursor/rules. When that file is missing, these lines are the pstack model rule. When the home file exists, it wins.
 # Premium weekly usage covers Grok and Composer only. Neon, Sonnet, Muse, and other third-party slugs need prepaid credit.
+# Prefer Composer 2.5 standard (not Fast): Fast is ~6x the weekly-pool drain for the same intelligence.
 # defaults: 3
 # budget: small (medium reasoning)
-feature, refactoring: inherit-parent
-bug-fix: inherit-parent
-perf-issue: inherit-parent
-hillclimb: inherit-parent
-judgment and prose: inherit-parent
-arena runners: composer-2.5-fast
-arena cross-judge pool: composer-2.5-fast, grok-4.7-high
-swarm workers: composer-2.5-fast
-interrogate reviewers: composer-2.5-fast
+feature, refactoring: composer-2.5
+bug-fix: composer-2.5
+perf-issue: composer-2.5
+hillclimb: composer-2.5
+judgment and prose: composer-2.5
+arena runners: composer-2.5
+arena cross-judge pool: composer-2.5
+swarm workers: composer-2.5
+interrogate reviewers: composer-2.5
