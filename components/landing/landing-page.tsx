@@ -1,57 +1,68 @@
 import Link from "next/link"
-import { DifflyLogo } from "@/components/brand/diffly-logo"
-import { Badge } from "@/components/ui/badge"
-import { LANDING_INTRO, type LandingFact } from "@/lib/landing/facts"
+import { Button } from "@/components/ui/button"
+import type { LandingCta, LandingHero } from "@/lib/landing/hero"
 
 export interface LandingPageProps {
-  readonly facts: readonly LandingFact[]
+  readonly hero: LandingHero
 }
 
-function isExternalHref(href: string): boolean {
-  return href.startsWith("https://") || href.startsWith("http://")
+function HeroCta({
+  cta,
+  variant,
+}: {
+  readonly cta: LandingCta
+  readonly variant: "default" | "outline"
+}) {
+  if (cta.external) {
+    return (
+      <Button asChild size="lg" variant={variant}>
+        <a
+          aria-label={`${cta.label} (opens in a new tab)`}
+          href={cta.href}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {cta.label}
+        </a>
+      </Button>
+    )
+  }
+
+  return (
+    <Button asChild size="lg" variant={variant}>
+      <Link href={cta.href}>{cta.label}</Link>
+    </Button>
+  )
 }
 
-export function LandingPage({ facts }: LandingPageProps) {
+export function LandingPage({ hero }: LandingPageProps) {
   return (
     <main
       data-testid="diffly-landing-page"
       className="flex min-h-full w-full flex-1 items-center px-4 sm:px-6"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <div className="flex max-w-2xl flex-col items-start gap-8 py-16 sm:py-24">
-          <DifflyLogo className="size-8 text-muted-foreground" />
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            Open-source code review arena
-          </p>
+        <div className="flex max-w-2xl flex-col items-start gap-6 py-16 sm:gap-8 sm:py-24">
           <h1 className="font-pixel text-6xl leading-none text-balance text-foreground sm:text-7xl lg:text-8xl">
             Diffly
           </h1>
-          <p className="text-pretty text-muted-foreground">{LANDING_INTRO}</p>
-          <ul className="flex flex-wrap gap-2">
-            {facts.map((fact) => (
-              <li key={fact.id}>
-                {fact.href ? (
-                  <Badge variant="outline" asChild className="rounded-full">
-                    {isExternalHref(fact.href) ? (
-                      <a
-                        href={fact.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {fact.label}
-                      </a>
-                    ) : (
-                      <Link href={fact.href}>{fact.label}</Link>
-                    )}
-                  </Badge>
-                ) : (
-                  <Badge variant="outline" className="rounded-full">
-                    {fact.label}
-                  </Badge>
-                )}
-              </li>
-            ))}
-          </ul>
+          {hero.tagline ? (
+            <p className="text-pretty text-muted-foreground">{hero.tagline}</p>
+          ) : null}
+          <p className="text-pretty text-muted-foreground">{hero.intro}</p>
+          <div className="flex flex-col items-start gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <HeroCta cta={hero.primaryCta} variant="default" />
+              {hero.secondaryCta ? (
+                <HeroCta cta={hero.secondaryCta} variant="outline" />
+              ) : null}
+            </div>
+            {hero.credibility ? (
+              <p className="text-sm text-muted-foreground tabular-nums">
+                {hero.credibility}
+              </p>
+            ) : null}
+          </div>
         </div>
       </div>
     </main>

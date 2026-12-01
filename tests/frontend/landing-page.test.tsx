@@ -1,71 +1,102 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { LandingPage } from "@/components/landing/landing-page"
-import { buildLandingFacts } from "@/lib/landing/facts"
+import { buildLandingHero } from "@/lib/landing/hero"
 
 const INTRO =
   "AI coding agents write pull requests fast. Diffly trains developers to catch the subtle bugs, race conditions, and security flaws before merge."
 
-const FACTS = buildLandingFacts({
+const HERO = buildLandingHero({
   challengeCount: 36,
   languageCount: 6,
 })
 
 describe("LandingPage", () => {
-  it("renders the Diffly heading and the intro sentence", () => {
-    render(<LandingPage facts={FACTS} />)
+  it("renders Diffly, the intro, and two actions without slide caption or chips", () => {
+    render(<LandingPage hero={HERO} />)
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Diffly" })
     ).toBeInTheDocument()
     expect(screen.getByText(INTRO)).toBeInTheDocument()
-  })
-
-  it("renders the five fact labels for the given counts", () => {
-    expect(FACTS.map((fact) => fact.label)).toEqual([
-      "36 Curated Challenges",
-      "6 Languages",
-      "Automated Scoring",
-      "AI Coach (BYOK)",
-      "MIT License",
-    ])
-
-    render(<LandingPage facts={FACTS} />)
-
-    expect(screen.getByText("36 Curated Challenges")).toBeInTheDocument()
-    expect(screen.getByText("6 Languages")).toBeInTheDocument()
-    expect(screen.getByText("Automated Scoring")).toBeInTheDocument()
-    expect(screen.getByText("AI Coach (BYOK)")).toBeInTheDocument()
-    expect(screen.getByText("MIT License")).toBeInTheDocument()
-  })
-
-  it("links challenges and coach internally and the license externally", () => {
-    render(<LandingPage facts={FACTS} />)
-
     expect(
-      screen.getByRole("link", { name: "36 Curated Challenges" })
+      screen.getByRole("link", { name: "Enter the arena" })
     ).toHaveAttribute("href", "/challenges")
-    expect(
-      screen.getByRole("link", { name: "AI Coach (BYOK)" })
-    ).toHaveAttribute("href", "/coach")
-
-    const license = screen.getByRole("link", { name: "MIT License" })
-
-    expect(license).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Agent Coach" })).toHaveAttribute(
       "href",
-      "https://github.com/AmirAbaris/diffly/blob/main/LICENSE"
+      "/coach"
     )
-    expect(license).toHaveAttribute("rel", "noopener noreferrer")
     expect(
-      screen.queryByRole("link", { name: "6 Languages" })
-    ).not.toBeInTheDocument()
+      screen.getByText("36 challenges · 6 languages · MIT")
+    ).toBeInTheDocument()
     expect(
-      screen.queryByRole("link", { name: "Automated Scoring" })
+      screen.queryByText("Open-source code review arena")
     ).not.toBeInTheDocument()
+    expect(screen.queryByText("36 Curated Challenges")).not.toBeInTheDocument()
+    expect(screen.queryByText("Automated Scoring")).not.toBeInTheDocument()
+    expect(screen.queryByText("AI Coach (BYOK)")).not.toBeInTheDocument()
+    expect(screen.queryByText("MIT License")).not.toBeInTheDocument()
+  })
+
+  it("pluralizes a single challenge and language", () => {
+    expect(
+      buildLandingHero({ challengeCount: 1, languageCount: 1 }).credibility
+    ).toBe("1 challenge · 1 language · MIT")
+  })
+
+  it("renders a supplied tagline and omits absent optional fields", () => {
+    render(
+      <LandingPage
+        hero={{
+          intro: "Custom intro.",
+          tagline: "Sentence case tagline.",
+          primaryCta: {
+            id: "challenges",
+            label: "Enter the arena",
+            href: "/challenges",
+          },
+        }}
+      />
+    )
+
+    expect(screen.getByText("Sentence case tagline.")).toBeInTheDocument()
+    expect(screen.getByText("Custom intro.")).toBeInTheDocument()
+    expect(
+      screen.queryByRole("link", { name: "Agent Coach" })
+    ).not.toBeInTheDocument()
+    expect(screen.queryByText(/MIT/)).not.toBeInTheDocument()
+  })
+
+  it("opens an external action in a new tab", () => {
+    render(
+      <LandingPage
+        hero={{
+          intro: INTRO,
+          primaryCta: HERO.primaryCta,
+          secondaryCta: {
+            id: "github",
+            label: "View source",
+            href: "https://github.com/AmirAbaris/diffly",
+            external: true,
+          },
+        }}
+      />
+    )
+
+    const source = screen.getByRole("link", {
+      name: "View source (opens in a new tab)",
+    })
+
+    expect(source).toHaveAttribute(
+      "href",
+      "https://github.com/AmirAbaris/diffly"
+    )
+    expect(source).toHaveAttribute("target", "_blank")
+    expect(source).toHaveAttribute("rel", "noopener noreferrer")
   })
 
   it("does not render the sandbox, shader, or taxonomy", () => {
-    render(<LandingPage facts={FACTS} />)
+    render(<LandingPage hero={HERO} />)
 
     expect(
       screen.queryByTestId("reactive-shader-stage")
