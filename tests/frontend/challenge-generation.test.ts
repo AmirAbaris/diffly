@@ -235,7 +235,9 @@ describe("buildChallengeGenerationPrompt", () => {
     expect(prompt).toContain("Agent Antipaths")
     expect(prompt).toContain("2 subtle defects involving state, concurrency")
     expect(prompt).toContain("Anti-Spoiler Metadata")
-    expect(prompt).toContain("exactly 2 sentences and at most 40 words / 220 characters")
+    expect(prompt).toContain(
+      "exactly 2 sentences and at most 40 words / 220 characters"
+    )
     expect(prompt).toContain("exactly 2 sentences and at most 36 words")
     expect(prompt).toContain("slug")
     expect(prompt).toContain("Code Realism & Cleanliness")
