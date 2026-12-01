@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { LandingPage } from "@/components/landing/landing-page"
-import { buildLandingHero } from "@/lib/landing/hero"
+import { buildLandingHero, landingCopyForLocale } from "@/lib/landing/hero"
 
 const INTRO =
   "AI coding agents write pull requests fast. Diffly trains developers to catch the subtle bugs, race conditions, and security flaws before merge."
@@ -44,12 +44,23 @@ describe("LandingPage", () => {
     ).toBe("1 challenge · 1 language · MIT")
   })
 
+  it("builds Persian credibility from the catalog template", () => {
+    expect(
+      buildLandingHero({
+        challengeCount: 2,
+        languageCount: 1,
+        copy: landingCopyForLocale("fa"),
+      }).credibility
+    ).toBe("2 چالش · 1 زبان · MIT")
+  })
+
   it("renders a supplied tagline and omits absent optional fields", () => {
     render(
       <LandingPage
         hero={{
           intro: "Custom intro.",
           tagline: "Sentence case tagline.",
+          opensInNewTab: HERO.opensInNewTab,
           primaryCta: {
             id: "challenges",
             label: "Enter the arena",
@@ -72,6 +83,7 @@ describe("LandingPage", () => {
       <LandingPage
         hero={{
           intro: INTRO,
+          opensInNewTab: HERO.opensInNewTab,
           primaryCta: HERO.primaryCta,
           secondaryCta: {
             id: "github",
