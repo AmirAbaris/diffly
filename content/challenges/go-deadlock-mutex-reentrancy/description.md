@@ -1,7 +1,9 @@
 # Deadlock via Mutex Lock Reentrancy
 
 ## Description
-A concurrent in-memory LRU cache in Go uses a `sync.Mutex` to coordinate thread-safe access to its internal map of cached items. The `Set()` method acquires the mutex lock and checks if the cache has exceeded capacity. If capacity is exceeded, it delegates eviction to `evictOldest()`.
+
+A Go LRU cache locks its map on Set and calls evictOldest from inside that critical section when capacity is exceeded. Concurrent callers rely on Set to accept new entries without stalling the cache.
 
 ## Threat Model
-In Go, standard `sync.Mutex` locks are non-reentrant. Unlike reentrant locks in Java or Python (`threading.RLock`), a goroutine in Go cannot acquire a lock it already holds. When `Set()` holds `c.mu.Lock()` and invokes `evictOldest()`, `evictOldest()` attempts to call `c.mu.Lock()`. The calling goroutine blocks waiting for itself to release the lock, causing an immediate, fatal self-deadlock that hangs the calling thread and freezes all subsequent cache access across the application.
+
+Application threads hammer Set under load when popular keys churn through the cache. A nested lock attempt on the same mutex can freeze every subsequent read or write on the cache.

@@ -2,8 +2,8 @@
 
 ## Description
 
-A billing export service opens a short-lived `BillingDbContext` from `IDbContextFactory<BillingDbContext>` using an `await using` declaration, builds a LINQ projection of pending invoices for a customer, and returns `IEnumerable<InvoiceExportRow>` to the calling CSV exporter.
+A billing export service builds a deferred invoice query in a scoped context and returns the sequence to a CSV exporter. The exporter expects every pending row when the caller walks the sequence.
 
 ## Threat Model
 
-LINQ-to-Entities queries (`IQueryable<T>` / `IEnumerable<T>`) use deferred execution and do not run against the database until enumerated. When `GetPendingInvoicesAsync` returns `pendingRows`, the `await using` block immediately disposes `db`. As soon as the caller iterates the returned sequence, EF Core attempts to execute the query on a disposed `DbContext`, throwing `ObjectDisposedException` and failing billing exports in production (CWE-672).
+Operators trigger exports on scheduled billing runs with a customer identifier they supply. Late enumeration can leave the export job without usable rows for downstream finance.

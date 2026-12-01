@@ -1,7 +1,9 @@
 # CORS Wildcard Origin with Credential Exposure
 
 ## Description
-A FastAPI microservice exposes internal user account management and billing endpoints. To permit requests from local developer machines and various staging web clients, the application configures Starlette/FastAPI `CORSMiddleware`.
+
+The FastAPI app sets cross-origin middleware so browser clients can reach account and billing routes in development. Signed-in users should manage profile data only through credentialed sessions from approved web apps.
 
 ## Threat Model
-Configuring `allow_origins=["*"]` with `allow_credentials=True` allows cross-origin web browsers to execute authenticated requests (bearing cookies or HTTP auth credentials) against the API from any origin on the internet. An adversary hosting a malicious website can trigger victim browsers to make cross-origin requests to `/api/v1/profile` and read confidential account details and API tokens (CWE-942: Permissive Cross-Origin Resource Sharing Policy with Untrusted Site).
+
+A site operator hosts a page that triggers the victim browser to call the API with stored cookies. Responses can expose private profile fields and billing tokens to scripts on the attacker origin.

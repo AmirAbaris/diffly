@@ -2,8 +2,8 @@
 
 ## Description
 
-A customer portal service aggregates recent invoices and recent audit events into a single `CustomerDashboardDto`. To reduce latency, `GetDashboardAsync` launches both EF Core queries concurrently with `Task.WhenAll` against the injected scoped `AppDbContext`.
+A portal dashboard loader runs two EF queries on one injected context via concurrent tasks. The handler must return one dashboard with recent invoices and audit events.
 
 ## Threat Model
 
-Entity Framework Core's `DbContext` is not thread-safe and does not support multiple overlapping async operations on the same instance. Executing two queries concurrently via `Task.WhenAll` races on the underlying database connection and internal context state, throwing `InvalidOperationException` ("A second operation was started on this context instance before a previous operation completed") or corrupting internal state under production load (CWE-362).
+Authenticated users load dashboards repeatedly under normal portal traffic. Overlapping queries on the shared context can abort the request or yield inconsistent dashboard state.

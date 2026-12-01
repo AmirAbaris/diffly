@@ -2,8 +2,8 @@
 
 ## Description
 
-An AI agent runtime persists and restores multi-step execution checkpoints containing heterogeneous `ToolOutputEntry` payloads (`object? Payload`). To preserve polymorphic runtime types across restarts, `AgentCheckpointSerializer` configures `Newtonsoft.Json` with `TypeNameHandling.Auto` and `MetadataPropertyHandling.ReadAhead`, alongside a 512 KB size cap and `MaxDepth = 32`.
+The agent runtime restores checkpoints from shared storage when rebuilding the prior execution graph. Reloaded checkpoints should restore prior state without altering host security posture.
 
 ## Threat Model
 
-Checkpoints stored in shared Redis/object storage or poisoned by untrusted tool outputs can contain attacker-controlled JSON. With `TypeNameHandling.Auto` enabled and no restrictive `ISerializationBinder` allowlist, an attacker can inject a `$type` property inside `Payload` to instantiate arbitrary .NET gadget classes during deserialization—achieving Remote Code Execution (RCE) before any post-deserialization type check runs (CWE-502).
+Parties who poison shared checkpoint storage supply JSON with forged type metadata in payload fields. Hostile checkpoint data can run attacker code inside the agent process before validation runs.

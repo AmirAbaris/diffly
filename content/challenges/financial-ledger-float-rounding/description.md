@@ -1,7 +1,9 @@
 # Floating Point Precision Loss in Financial Ledger
 
 ## Description
-A payment billing microservice calculates merchant monthly payout statements, summing transaction gross volumes, applying local sales tax rates, and deducting credit card processing interchange fees. The calculation logic is implemented using Python's native binary floating point arithmetic (`float`).
+
+A payment billing service totals merchant volumes, tax, and fees with binary floating-point math on the payout path. Finance expects statement totals that match ledger postings and bank transfers.
 
 ## Threat Model
-Binary floating-point types (`float` in Python / IEEE 754 double precision) cannot accurately represent base-10 fractional decimals like `0.1` or `0.029`. Across tens of thousands of aggregated merchant transactions, floating-point rounding inaccuracies compound and introduce discrepancies between the ledger records, bank transfer amounts, and tax reporting declarations. This causes financial reconciliation failures, audit non-compliance, and balance leakage.
+
+Month-end jobs aggregate tens of thousands of merchant transactions across many decimal rates. Tiny representation gaps can compound into reconciliation drift across tax, bank, and internal books.

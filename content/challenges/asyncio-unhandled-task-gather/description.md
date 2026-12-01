@@ -1,7 +1,9 @@
 # Unhandled Concurrency Exceptions in asyncio.gather Multi-Agent Pipeline
 
 ## Description
-A multi-agent review orchestration pipeline runs multiple specialized analyzer agents (linter, security scanner, type checker) concurrently using `asyncio.gather`. However, the orchestrator does not pass `return_exceptions=True` and lacks task cancellation logic for remaining tasks when one fails.
+
+The review orchestrator launches linter, scanner, and checker agents together via async gather and waits for all to finish. Callers should get one combined report or a clear failure when any analyzer breaks.
 
 ## Threat Model
-If any sub-agent raises an unhandled network error or parsing timeout, `asyncio.gather` immediately raises the exception to the caller. The remaining coroutines continue executing as orphaned background tasks consuming CPU, memory, and database connections without any mechanism to collect their results or abort operations.
+
+Faulty analyzer tasks raise errors while sibling coroutines keep running. Orphaned work can hold database connections and memory after the parent request already returned an error.

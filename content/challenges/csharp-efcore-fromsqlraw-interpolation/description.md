@@ -2,8 +2,8 @@
 
 ## Description
 
-A multi-tenant billing repository queries `Invoices` by `tenantId` and an optional `statusFilter` using Entity Framework Core's `FromSqlRaw`. It clamps `pageSize` to a maximum of 100 rows and trims `statusFilter` before composing the SQL query string.
+A billing repository loads invoice pages through raw SQL composition with tenant scope and optional status text from the caller. List endpoints should return only invoices that belong to the authenticated tenant.
 
 ## Threat Model
 
-Authenticated callers control `statusFilter` (and potentially `tenantId` in service-to-service calls). Because `FromSqlRaw` accepts a plain `string`, C# eagerly formats the interpolated `$""` query before EF Core ever inspects it—bypassing `FormattableString` parameterization. An attacker can inject SQL predicates such as `' OR '1'='1' --` into `statusFilter` to bypass tenant isolation and exfiltrate invoices belonging to other tenants (CWE-89).
+Signed-in tenants may submit arbitrary status filter strings on search requests. Crafted filter text can widen the result set beyond the caller's own billing data.

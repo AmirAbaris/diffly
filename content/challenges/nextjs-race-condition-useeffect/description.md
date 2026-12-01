@@ -1,7 +1,7 @@
 # Next.js React Hook Async State Race Condition
 
 ## Description
-A Next.js React component renders code review challenge metadata and dynamically fetches challenge details whenever the selected challenge ID changes. However, the `useEffect` hook triggers an asynchronous fetch without handling cancellation or ignoring responses from stale requests.
+A Next.js page loads challenge details whenever the user picks a different challenge id. The UI must always show metadata that matches the current selection.
 
 ## Threat Model
-When a user rapidly clicks between different challenges or toggles category filters, multiple asynchronous network requests are launched concurrently. If an earlier request resolves after a later request has completed, the stale response overwrites current UI state, displaying mismatched code snippets or throwing unmounted state update warnings.
+A user switches challenges faster than network responses return. An older response can replace fresher state and show the wrong challenge content.
