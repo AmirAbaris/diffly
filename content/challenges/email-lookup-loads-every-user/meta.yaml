@@ -1,0 +1,58 @@
+order: 41
+slug: email-lookup-loads-every-user
+title: Email Lookup Loads Every User Before Filtering
+difficulty: easy
+category: performance
+language: python
+estimated_minutes: 5
+defect_target: Find 1 Medium Performance Issue in email lookup
+expected_issues:
+  - id: med-email-lookup-full-table-load
+    title: Email Lookup Loads Every User Then Scans in Python
+    severity: medium
+    matched_lines:
+      - 23
+      - 24
+      - 25
+      - 26
+    matched_keywords:
+      - all()
+      - full table
+      - filter
+      - one_or_none
+      - query
+    line_score: 0.6
+    concept_score: 0.4
+    explanation: find_user_by_email loads every User row with query().all() and scans the list in Python to find one email. The cost grows with the whole table on every login or reset lookup. Filter in the database and return one_or_none().
+hints:
+  - tier: 1
+    title: Contextual Clue
+    hint: Look at how many user rows the email lookup reads before it returns.
+  - tier: 2
+    title: Vulnerability Class
+    hint: Loading the full table and scanning it in Python does not scale. The database should select the one email.
+  - tier: 3
+    title: Line Pointer & Guidance
+    hint: "Lines 23-26 call query(User).all() into everyone and loop. Filter on User.email and return one_or_none()."
+canonical_review: |-
+  Senior Staff Engineer Review Critique:
+  `find_user_by_email` assigns `everyone = db.query(User).all()` and walks every account in Python. Login and password reset both pay for a full table read to answer a single-email question.
+
+  Recommendation:
+  Push the predicate to the database: `db.query(User).filter(User.email == normalized).one_or_none()`. The email column is already unique, so the database can return that one row.
+recommended_fix_diff: |
+  --- a/accounts/lookup.py
+  +++ b/accounts/lookup.py
+  @@ -20,11 +20,7 @@
+       if "@" not in normalized:
+           return None
+   
+  -    everyone = db.query(User).all()
+  -    for user in everyone:
+  -        if user.email == normalized:
+  -            return user
+  -    return None
+  +    return db.query(User).filter(User.email == normalized).one_or_none()
+   
+   
+   def email_is_registered(db: Session, email: str) -> bool:

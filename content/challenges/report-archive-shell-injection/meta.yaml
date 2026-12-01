@@ -1,0 +1,71 @@
+order: 39
+slug: report-archive-shell-injection
+title: Report Name Interpolated into a Shell Archive Command
+difficulty: easy
+category: security_vuln
+language: python
+estimated_minutes: 5
+defect_target: Find 1 Critical Command Injection in report archival
+expected_issues:
+  - id: crit-shell-archive-command-injection
+    title: Report Name Interpolated into an os.system Archive Command
+    severity: critical
+    matched_lines:
+      - 21
+    matched_keywords:
+      - os.system
+      - command injection
+      - shell
+      - subprocess
+      - tar
+    line_score: 0.6
+    concept_score: 0.4
+    explanation: The caller-supplied report name is interpolated into a string that os.system runs in a shell. Metacharacters in the name run as extra commands on the API host. Spawn tar with an argument list, and accept only a single path segment as the name.
+hints:
+  - tier: 1
+    title: Contextual Clue
+    hint: Follow the report name from the request into the archive step.
+  - tier: 2
+    title: Vulnerability Class
+    hint: Passing that name through a shell string is command injection. The shell parses metacharacters before tar runs.
+  - tier: 3
+    title: Line Pointer & Guidance
+    hint: "Line 21 runs os.system on an f-string that includes the report name. Call tar with an argument list and reject names that are not a single path segment."
+canonical_review: |-
+  Senior Staff Engineer Review Critique:
+  `archive_report` interpolates `cleaned` into `os.system(f"tar -czf ...")`. The length check does not stop shell metacharacters, so a name such as `q; id` executes on the API host before tar finishes.
+
+  Recommendation:
+  Reject names that contain a slash, a backslash, or are `.` or `..`. Build the archive and source paths in Python and run `subprocess.run(["tar", "-czf", archive, source], check=True)` so the name is one argument, not a shell string.
+recommended_fix_diff: |
+  --- a/api/reports.py
+  +++ b/api/reports.py
+  @@ -1,4 +1,4 @@
+  -import os
+  +import subprocess
+   from pathlib import Path
+   
+   from fastapi import FastAPI, HTTPException
+  @@ -15,13 +15,20 @@
+       cleaned = name.strip()
+       if not cleaned or len(cleaned) > 128:
+           raise HTTPException(status_code=400, detail="Invalid report name")
+  +    if "/" in cleaned or "\\" in cleaned or cleaned in {".", ".."}:
+  +        raise HTTPException(status_code=400, detail="Invalid report name")
+   
+       BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+       archive_name = f"{cleaned}.tgz"
+  -    os.system(f"tar -czf {BACKUP_DIR}/{cleaned}.tgz {REPORTS_DIR}/{cleaned}")
+  +    archive_path = BACKUP_DIR / archive_name
+  +    source_path = REPORTS_DIR / cleaned
+  +    subprocess.run(
+  +        ["tar", "-czf", str(archive_path), str(source_path)],
+  +        check=True,
+  +    )
+       return {
+           "ok": True,
+           "archive": archive_name,
+  -        "source": str(REPORTS_DIR / cleaned),
+  +        "source": str(source_path),
+           "backup_dir": str(BACKUP_DIR),
+       }

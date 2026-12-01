@@ -1,0 +1,51 @@
+order: 38
+slug: comment-body-innerhtml-xss
+title: Comment Body Written Through innerHTML
+difficulty: easy
+category: security_vuln
+language: typescript
+estimated_minutes: 5
+defect_target: Find 1 High Severity Cross-Site Scripting Bug in comment rendering
+expected_issues:
+  - id: high-comment-innerhtml-xss
+    title: Comment Body Assigned to innerHTML
+    severity: high
+    matched_lines:
+      - 29
+    matched_keywords:
+      - innerHTML
+      - xss
+      - cross-site scripting
+      - textContent
+      - html injection
+    line_score: 0.6
+    concept_score: 0.4
+    explanation: comment.body is assigned to innerHTML, so the viewer's browser parses the comment as HTML. A member can post markup that runs as another viewer. Write the body with textContent, the same way the author name is written.
+hints:
+  - tier: 1
+    title: Contextual Clue
+    hint: Compare how the author name and the comment body are written into the page.
+  - tier: 2
+    title: Vulnerability Class
+    hint: Assigning untrusted text to innerHTML is cross-site scripting. The browser parses the body as markup.
+  - tier: 3
+    title: Line Pointer & Guidance
+    hint: "Line 29 sets body.innerHTML from comment.body. Assign textContent instead so the body stays plain text."
+canonical_review: |-
+  Senior Staff Engineer Review Critique:
+  `author.textContent` treats the name as text, but `body.innerHTML = comment.body` parses the comment as HTML in every viewer's browser. A stored comment can then run script in another member's session.
+
+  Recommendation:
+  Set `body.textContent = comment.body`. Do not pass comment text through innerHTML, insertAdjacentHTML, or a template that interpolates the body as markup.
+recommended_fix_diff: |
+  --- a/comments/renderComment.ts
+  +++ b/comments/renderComment.ts
+  @@ -26,7 +26,7 @@
+   
+     const body = document.createElement("div");
+     body.className = "comment-body";
+  -  body.innerHTML = comment.body;
+  +  body.textContent = comment.body;
+   
+     card.append(author, when, body);
+     requireCommentsRoot().append(card);
