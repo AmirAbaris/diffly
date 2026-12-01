@@ -11,12 +11,16 @@ export const enMessages = {
     languageTitle: "Language",
     languageDescription:
       "Choose the language for navigation and settings. Challenge text, code, and reviews stay in English.",
+    languageUpdatedTitle: "Language updated",
+    languageUpdatedDescription: "The interface now uses {language}.",
   },
   landing: {
     intro:
       "AI coding agents write pull requests fast. Diffly trains developers to catch the subtle bugs, race conditions, and security flaws before merge.",
     primaryCta: "Enter the arena",
     secondaryCta: "Agent Coach",
+    credibility:
+      "{challengeCount} {challengeNoun} · {languageCount} {languageNoun} · MIT",
     challengeOne: "challenge",
     challengeOther: "challenges",
     languageOne: "language",
@@ -30,6 +34,7 @@ export const enMessages = {
   },
   common: {
     language: "Language",
+    opensInNewTab: "(opens in a new tab)",
     close: "Close",
     cancel: "Cancel",
     save: "Save",

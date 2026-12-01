@@ -55,8 +55,10 @@ export default function RootLayout({
         "font-sans"
       )}
     >
-      <body>
+      <head>
         <LocaleBootScript />
+      </head>
+      <body>
         <LocaleProvider>
           <ThemeProvider>
             <SWRProvider>{children}</SWRProvider>

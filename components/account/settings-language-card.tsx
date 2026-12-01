@@ -10,9 +10,21 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { useLocale } from "@/hooks/use-ui-locale"
+import { toast } from "@/hooks/use-toast"
+import { LOCALE_META, type UiLocale } from "@/lib/i18n/locale"
 
 export function SettingsLanguageCard() {
   const { t } = useLocale()
+
+  const handleLocaleChange = (nextLocale: UiLocale) => {
+    toast({
+      title: t("settings.languageUpdatedTitle"),
+      description: t("settings.languageUpdatedDescription", {
+        language: LOCALE_META[nextLocale].label,
+      }),
+      variant: "success",
+    })
+  }
 
   return (
     <Card data-testid="settings-language-card">
@@ -29,7 +41,7 @@ export function SettingsLanguageCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <LanguageSwitcher labels="native" />
+        <LanguageSwitcher labels="native" onLocaleChange={handleLocaleChange} />
       </CardContent>
     </Card>
   )

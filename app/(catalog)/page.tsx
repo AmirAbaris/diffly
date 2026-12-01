@@ -3,12 +3,10 @@ import path from "node:path"
 import type { Metadata } from "next"
 import { LandingPage } from "@/components/landing/landing-page"
 import { getUiLocale } from "@/lib/i18n/get-ui-locale"
-import type { UiLocale } from "@/lib/i18n/locale"
-import { translate } from "@/lib/i18n/translate"
 import {
   buildLandingHero,
   LANDING_INTRO,
-  type LandingHeroCopy,
+  landingCopyForLocale,
 } from "@/lib/landing/hero"
 import { CHALLENGE_LANGUAGES } from "@/lib/languages/registry"
 
@@ -34,18 +32,6 @@ async function countChallengeBundles(): Promise<number> {
   return hasMeta.filter((present) => present).length
 }
 
-function landingCopy(locale: UiLocale): LandingHeroCopy {
-  return {
-    intro: translate(locale, "landing.intro"),
-    primaryCta: translate(locale, "landing.primaryCta"),
-    secondaryCta: translate(locale, "landing.secondaryCta"),
-    challengeOne: translate(locale, "landing.challengeOne"),
-    challengeOther: translate(locale, "landing.challengeOther"),
-    languageOne: translate(locale, "landing.languageOne"),
-    languageOther: translate(locale, "landing.languageOther"),
-  }
-}
-
 export default async function RootPage() {
   const [challengeCount, locale] = await Promise.all([
     countChallengeBundles(),
@@ -57,7 +43,7 @@ export default async function RootPage() {
       hero={buildLandingHero({
         challengeCount,
         languageCount: CHALLENGE_LANGUAGES.length,
-        copy: landingCopy(locale),
+        copy: landingCopyForLocale(locale),
       })}
     />
   )

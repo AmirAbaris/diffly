@@ -36,6 +36,10 @@ localStorage, as used for timezone. Timezone leaves `lang` and `dir` alone. A se
 
 A select copied from the timezone card. Timezone is a long list. Language has two values. The shadcn rule for that size is a toggle group. The card chrome still matches.
 
+## Arena grafts
+
+Base is this Shape A layout. From the composer candidate: settings language toast, `common.opensInNewTab` through the landing hero, and a `landing.credibility` template. The boot script moved into `<head>`. Root `cookies()` and a localStorage mirror stayed out.
+
 ## Checks
 
 `pnpm typecheck` passed.
