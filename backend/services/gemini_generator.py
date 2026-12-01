@@ -97,13 +97,21 @@ Constraints:
      * Tier 3 (Line pointer): Direct pointer to the defect lines.
 
 4. threat_model:
-   - Concrete explanation of exploit impact and real-world consequences.
+   - Exactly 2 sentences and at most 36 words. Each sentence is at most 22 words.
+   - Sentence 1 names the actor and the input they control.
+   - Sentence 2 names one harm the description did not already state.
+   - No payloads, CWE ids, defective calls or operators, test-versus-production
+     stories, line numbers, backticks, or parentheses.
 
 5. defect_target:
    - Brief instruction (e.g. "Identify 1 High-Severity authorization bypass").
+   - Keep count/severity here only. Do not repeat them in description or threat_model.
 
 6. canonical_review:
    - Exemplary senior staff engineer code review critique explaining the issue.
+   - Put the mechanism, the payloads, and why tests pass here, in
+     expected_issues.explanation, or in hint tiers 2 and 3. Do not put them in
+     description or threat_model.
 
 7. recommended_fix_diff:
    - Unified diff showing the precise minimal fix for the defect(s).
@@ -113,6 +121,19 @@ Constraints:
 
 9. category:
    - Category: "Security", "Concurrency", "Performance", or "Logic Flaws".
+
+10. description:
+   - Exactly 2 sentences and at most 40 words / 220 characters. Each sentence is
+     at most 22 words.
+   - Sentence 1: the component, the neutral layer to open, and the job it claims.
+   - Sentence 2: the one outcome the caller is owed.
+   - No vulnerability class, defective call or operator, fix, payload, line
+     number, backticks, or parentheses.
+   - Do not copy this text into threat_model.
+
+11. title:
+   - 3 to 7 words naming the feature.
+   - Do not name the defect class or the broken call.
 """
 
 

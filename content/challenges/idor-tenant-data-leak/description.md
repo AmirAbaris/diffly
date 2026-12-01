@@ -1,7 +1,7 @@
 # Insecure Direct Object Reference in Multi-Tenant API
 
 ## Description
-A multi-tenant SaaS document collaboration service provides a REST endpoint `DELETE /api/documents/:documentId` to remove documents. The route verifies that the caller has an active session with a valid `tenantId`, then queries and deletes the document using Prisma ORM.
+A multi-tenant document service exposes a delete route that requires an active signed-in session. The route must remove only documents that belong to the caller's organization.
 
 ## Threat Model
-Although the endpoint verifies that the user is logged in, it queries and deletes documents solely by the record primary key `documentId` without scoping the query to the user's `tenantId`. A malicious user in Tenant A can supply document IDs belonging to Tenant B and successfully delete competitor data across tenant boundaries (Insecure Direct Object Reference / IDOR / CWE-639 / Broken Object Level Authorization).
+An authenticated user chooses which document identifier appears on the delete request. Another organization's documents can be removed without authorization.

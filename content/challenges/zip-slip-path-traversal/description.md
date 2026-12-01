@@ -1,7 +1,9 @@
 # Path Traversal via Unsanitized Zip Archive Extraction
 
 ## Description
-A microservice provides file extraction capabilities for user-uploaded archive bundles (.zip). The extractor iterates over all entries inside the archive using `unzipper` and writes each extracted file to disk under a target destination folder using `path.join(destinationDirectory, file.path)`.
+
+The archive service unpacks uploaded zip bundles by joining each entry name to a fixed destination directory before writing bytes. Extracted files should remain under that directory tree only.
 
 ## Threat Model
-Archive entry names (`file.path`) are not guaranteed to be relative or safe. A maliciously crafted ZIP archive containing entry filenames with directory traversal sequences (such as `../../../../etc/passwd` or `../../app/config.js`) will cause `path.join` to resolve to paths outside the intended `destinationDirectory`. This enables arbitrary file overwrite or creation (Zip Slip / CWE-22), leading to remote code execution or system compromise.
+
+An uploader embeds entry paths that walk upward in the archive index. Writes can land on sensitive host paths outside the intended folder.

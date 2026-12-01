@@ -1,7 +1,9 @@
 # Insecure Deserialization in Agent State Checkpoint
 
 ## Description
-A distributed autonomous agent framework maintains session checkpoints across multiple reasoning turns. To enable state resumption after worker restarts, the `AgentMemoryCheckpointManager` serializes intermediate graph state into Redis and later restores it using Python's native `pickle` module.
+
+The agent checkpoint manager writes reasoning graph state to Redis and restores it on worker restart. Restored sessions should resume the same tool and memory state the agent had before the interruption.
 
 ## Threat Model
-If an attacker can manipulate or inject data into the Redis checkpoint key (via SSRF, Redis cache poisoning, compromised session IDs, or multi-tenant database access), `pickle.loads` will deserialize arbitrary serialized Python bytecode. By crafting a payload leveraging Python's `__reduce__` method, an attacker achieves Remote Code Execution (RCE) on the agent host machine with process privileges.
+
+Anyone who can alter stored checkpoint bytes in the shared cache submits replacement blobs. Deserialized state can run attacker-chosen logic on the agent host with the worker process identity.

@@ -181,12 +181,26 @@ Use this structure for new challenges:
 
 ## Description
 
-Describe the service, endpoint, or agent workflow under review and what the code tries to do.
+<exactly 2 sentences>
 
 ## Threat Model
 
-Describe who controls the untrusted input, what privilege boundary breaks, and what an attacker gains.
+<exactly 2 sentences>
 ```
+
+Write **job-and-harm** briefs, not lectures. Caps are enforced by
+`scripts/check-challenge-briefs.py` (`pnpm lint:challenge-briefs`):
+
+- `description`: exactly 2 sentences, ≤40 words, ≤220 characters, ≤22 words per
+  sentence. Sentence 1 names the component, the neutral layer to open (query
+  execution, ownership check, prompt assembly), and the job the code claims.
+  Sentence 2 states the one outcome the caller is owed.
+- `threat_model`: exactly 2 sentences, ≤36 words, ≤22 words per sentence.
+  Sentence 1 names the actor and the input they control. Sentence 2 names one
+  harm that `description` did not already state.
+- Keep vuln class, mechanism, payloads, CWE ids, line pointers, backticks, and
+  parentheses out of both fields. Put those in hints, `expected_issues.explanation`,
+  or `canonical_review`. Do not repeat `defect_target` wording in the brief.
 
 ## Constraints on `snippet.<ext>`
 

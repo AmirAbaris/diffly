@@ -65,6 +65,9 @@ jobs:
       - name: Check No Verification Screenshots
         run: pnpm lint:screenshots
 
+      - name: Check Challenge Brief Length
+        run: pnpm lint:challenge-briefs
+
       - name: Frontend Unit & Component Tests (Vitest)
         run: pnpm test
 

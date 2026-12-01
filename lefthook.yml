@@ -39,6 +39,10 @@ pre-commit:
     - name: no-screenshots
       run: bash scripts/check-no-screenshots.sh
 
+    - name: challenge-briefs
+      glob: "content/challenges/**/description.md"
+      run: python3 scripts/check-challenge-briefs.py
+
 pre-push:
   jobs:
     - name: no-push-main

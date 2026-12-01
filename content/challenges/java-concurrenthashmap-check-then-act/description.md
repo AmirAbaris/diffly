@@ -2,8 +2,8 @@
 
 ## Description
 
-A payment webhook processor deduplicates incoming transfer events using an in-memory `ConcurrentHashMap<String, ProcessingResult>`. When `handleTransferWebhook` receives an event, it checks whether `idempotencyKey` already exists in `processedEvents`, invokes `ledger.settleTransfer(...)` if absent, and stores the resulting `ProcessingResult`.
+A payment webhook handler records each transfer event in memory before settling the ledger. Each idempotency key must produce at most one settlement.
 
 ## Threat Model
 
-Payment providers frequently retry webhooks concurrently across multiple HTTP worker threads. Because `containsKey()`, `get()`, and `put()` are only individually thread-safe, two threads arriving together with the same `idempotencyKey` can both see `containsKey == false`, both invoke `ledger.settleTransfer()`, and cause duplicate financial settlements (CWE-362).
+The payment provider may deliver the same event on many threads at once. The ledger can credit or debit the same transfer more than once.
