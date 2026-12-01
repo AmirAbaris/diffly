@@ -1,0 +1,302 @@
+{
+  "feature": "visual-review",
+  "timestamp": "20261201T182008Z",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "base_url": "http://127.0.0.1:3000",
+  "screenshot_dir": ".screenshots/20261201T182008Z",
+  "ephemeral_screenshots": true,
+  "screenshots_retained": true,
+  "verdict": "CAPTURED",
+  "total_captures": 16,
+  "captures_with_findings": 0,
+  "captures": [
+    {
+      "state": "landing",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "20261201T182008Z_visual_landing_desktop.png",
+      "metrics": {
+        "title": "Diffly · AI Code Review Arena | Diffly",
+        "textLength": 388,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "challenges",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/challenges",
+      "screenshot": "20261201T182008Z_visual_challenges_desktop.png",
+      "metrics": {
+        "title": "Challenges | Diffly",
+        "textLength": 3959,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "challenge_detail",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/challenges/agent-unsanitized-exec",
+      "screenshot": "20261201T182008Z_visual_challenge_detail_desktop.png",
+      "metrics": {
+        "title": "Unsanitized Autonomous Calculator Tool Execution - Arena | Diffly",
+        "textLength": 2356,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "auth_modal",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/challenges",
+      "screenshot": "20261201T182008Z_visual_auth_modal_desktop.png",
+      "metrics": {
+        "title": "Challenges | Diffly",
+        "textLength": 4204,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "coach",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/coach",
+      "screenshot": "20261201T182008Z_visual_coach_desktop.png",
+      "metrics": {
+        "title": "Agent Coach | Diffly",
+        "textLength": 534,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "settings",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/settings",
+      "screenshot": "20261201T182008Z_visual_settings_desktop.png",
+      "metrics": {
+        "title": "Settings | Diffly",
+        "textLength": 1489,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "stats",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/stats",
+      "screenshot": "20261201T182008Z_visual_stats_desktop.png",
+      "metrics": {
+        "title": "Stats | Diffly",
+        "textLength": 1771,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "leaderboard",
+      "viewport": "desktop",
+      "url": "http://127.0.0.1:3000/leaderboard",
+      "screenshot": "20261201T182008Z_visual_leaderboard_desktop.png",
+      "metrics": {
+        "title": "Leaderboard | Diffly",
+        "textLength": 561,
+        "requestedWidth": 1440,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "landing",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/",
+      "screenshot": "20261201T182008Z_visual_landing_mobile.png",
+      "metrics": {
+        "title": "Diffly · AI Code Review Arena | Diffly",
+        "textLength": 285,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "challenges",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/challenges",
+      "screenshot": "20261201T182008Z_visual_challenges_mobile.png",
+      "metrics": {
+        "title": "Challenges | Diffly",
+        "textLength": 3856,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "challenge_detail",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/challenges/agent-unsanitized-exec",
+      "screenshot": "20261201T182008Z_visual_challenge_detail_mobile.png",
+      "metrics": {
+        "title": "Unsanitized Autonomous Calculator Tool Execution - Arena | Diffly",
+        "textLength": 790,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "auth_modal",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/challenges",
+      "screenshot": "20261201T182008Z_visual_auth_modal_mobile.png",
+      "metrics": {
+        "title": "Challenges | Diffly",
+        "textLength": 4101,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "coach",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/coach",
+      "screenshot": "20261201T182008Z_visual_coach_mobile.png",
+      "metrics": {
+        "title": "Agent Coach | Diffly",
+        "textLength": 265,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "settings",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/settings",
+      "screenshot": "20261201T182008Z_visual_settings_mobile.png",
+      "metrics": {
+        "title": "Settings | Diffly",
+        "textLength": 1386,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "stats",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/stats",
+      "screenshot": "20261201T182008Z_visual_stats_mobile.png",
+      "metrics": {
+        "title": "Stats | Diffly",
+        "textLength": 1668,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    },
+    {
+      "state": "leaderboard",
+      "viewport": "mobile",
+      "url": "http://127.0.0.1:3000/leaderboard",
+      "screenshot": "20261201T182008Z_visual_leaderboard_mobile.png",
+      "metrics": {
+        "title": "Leaderboard | Diffly",
+        "textLength": 458,
+        "requestedWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasHorizontalOverflow": false,
+        "hasNextError": false
+      },
+      "consoleErrors": [],
+      "findings": [],
+      "verdict": "CAPTURED"
+    }
+  ]
+}

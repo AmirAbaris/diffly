@@ -56,6 +56,39 @@ function makeChallenge(
   }
 }
 
+describe("ChallengeContextPanel briefing", () => {
+  afterEach(() => {
+    cleanup()
+  })
+
+  it("shows the scenario overview and omits threat model and defect target", () => {
+    render(
+      <ChallengeContextPanel
+        challenge={makeChallenge({
+          slug: "slug-a",
+          description: "Alpha scenario description text",
+        })}
+        hints={{ status: "ready", data: [] }}
+      />
+    )
+
+    expect(screen.getByTestId("section-scenario-overview")).toBeInTheDocument()
+    expect(
+      screen.getByText("Alpha scenario description text")
+    ).toBeInTheDocument()
+    expect(screen.queryByTestId("section-threat-model")).not.toBeInTheDocument()
+    expect(
+      screen.queryByTestId("section-defect-target")
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByText("Untrusted input reaches sink.")
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByText("Spot the injection risk.")
+    ).not.toBeInTheDocument()
+  })
+})
+
 describe("ChallengeContextPanel hint persistence", () => {
   beforeEach(() => {
     window.localStorage.clear()
