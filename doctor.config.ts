@@ -1,6 +1,7 @@
 const doctorConfig = {
   ignore: {
-    files: [".venv/**"],
+    // Challenge snippets are intentionally vulnerable training content (SECURITY.md).
+    files: [".venv/**", "content/**"],
   },
 }
 
