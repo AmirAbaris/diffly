@@ -12,7 +12,7 @@ export default function CatalogLayout({
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <Header />
       <Separator />
-      <div className="flex-1">{children}</div>
+      <div className="flex flex-1 flex-col">{children}</div>
       <Separator />
       <Footer />
     </div>
