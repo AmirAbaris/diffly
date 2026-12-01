@@ -9,17 +9,15 @@ export interface LandingPageProps {
 function HeroCta({
   cta,
   variant,
-  opensInNewTab,
 }: {
   readonly cta: LandingCta
   readonly variant: "default" | "outline"
-  readonly opensInNewTab: string
 }) {
   if (cta.external) {
     return (
       <Button asChild size="lg" variant={variant}>
         <a
-          aria-label={`${cta.label} ${opensInNewTab}`}
+          aria-label={`${cta.label} (opens in a new tab)`}
           href={cta.href}
           rel="noopener noreferrer"
           target="_blank"
@@ -54,17 +52,9 @@ export function LandingPage({ hero }: LandingPageProps) {
           <p className="text-pretty text-muted-foreground">{hero.intro}</p>
           <div className="flex flex-col items-start gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              <HeroCta
-                cta={hero.primaryCta}
-                opensInNewTab={hero.opensInNewTab}
-                variant="default"
-              />
+              <HeroCta cta={hero.primaryCta} variant="default" />
               {hero.secondaryCta ? (
-                <HeroCta
-                  cta={hero.secondaryCta}
-                  opensInNewTab={hero.opensInNewTab}
-                  variant="outline"
-                />
+                <HeroCta cta={hero.secondaryCta} variant="outline" />
               ) : null}
             </div>
             {hero.credibility ? (

@@ -3,11 +3,9 @@
 import * as React from "react"
 import Link from "next/link"
 import { DifflyLogo } from "@/components/brand/diffly-logo"
-import { LanguageSwitcher } from "@/components/i18n/language-switcher"
 import { GitHubRepoLink } from "@/components/layout/github-repo-link"
 import { NavStats } from "@/components/layout/nav-stats"
 import { UserNav } from "@/components/layout/user-nav"
-import { useLocale } from "@/hooks/use-ui-locale"
 import type { GitHubRepoStars } from "@/lib/github/repo-stars"
 import { cn } from "@/lib/utils"
 
@@ -18,8 +16,6 @@ export interface NavbarProps {
 }
 
 export function Navbar({ className, githubStars, githubAction }: NavbarProps) {
-  const { t } = useLocale()
-
   return (
     <header
       data-testid="navbar"
@@ -44,7 +40,7 @@ export function Navbar({ className, githubStars, githubAction }: NavbarProps) {
             href="/challenges"
             className="hidden text-xs font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
-            {t("nav.arena")}
+            Code Review Arena
           </Link>
           <span
             aria-hidden="true"
@@ -57,7 +53,7 @@ export function Navbar({ className, githubStars, githubAction }: NavbarProps) {
             data-testid="navbar-coach-link"
             className="hidden text-xs font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
-            {t("nav.coach")}
+            Agent Coach
           </Link>
           <span
             aria-hidden="true"
@@ -70,12 +66,11 @@ export function Navbar({ className, githubStars, githubAction }: NavbarProps) {
             data-testid="navbar-leaderboard-link"
             className="hidden text-xs font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline"
           >
-            {t("nav.leaderboard")}
+            Leaderboard
           </Link>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          <LanguageSwitcher labels="short" size="sm" />
           <NavStats />
           <div className="hidden h-4 w-px bg-border sm:block" />
           {githubAction ?? <GitHubRepoLink stars={githubStars} />}

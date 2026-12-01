@@ -2,22 +2,12 @@ import type { Metadata, Viewport } from "next"
 import { GeistMono } from "geist/font/mono"
 import { GeistPixelSquare } from "geist/font/pixel"
 import { GeistSans } from "geist/font/sans"
-import { Vazirmatn } from "next/font/google"
 
 import "./globals.css"
-import { LocaleBootScript } from "@/components/i18n/locale-boot-script"
-import { LocaleProvider } from "@/components/locale-provider"
 import { SWRProvider } from "@/components/swr-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { cn } from "@/lib/utils"
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  variable: "--font-vazirmatn",
-  display: "swap",
-  preload: false,
-})
 
 export const metadata: Metadata = {
   title: {
@@ -44,27 +34,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      dir="ltr"
       suppressHydrationWarning
       className={cn(
         "antialiased",
         GeistSans.variable,
         GeistMono.variable,
         GeistPixelSquare.variable,
-        vazirmatn.variable,
         "font-sans"
       )}
     >
-      <head>
-        <LocaleBootScript />
-      </head>
       <body>
-        <LocaleProvider>
-          <ThemeProvider>
-            <SWRProvider>{children}</SWRProvider>
-            <Toaster />
-          </ThemeProvider>
-        </LocaleProvider>
+        <ThemeProvider>
+          <SWRProvider>{children}</SWRProvider>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   )
