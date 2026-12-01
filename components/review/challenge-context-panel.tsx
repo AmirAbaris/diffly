@@ -3,14 +3,12 @@
 import * as React from "react"
 import { ChevronDown, ChevronUp } from "lucide-react"
 import { CustomChallengeShare } from "@/components/review/context-panel/custom-challenge-share"
-import { DefectTargetSection } from "@/components/review/context-panel/defect-target"
 import { EnvironmentSpecsSection } from "@/components/review/context-panel/environment-specs"
 import {
   DEFAULT_TIER_META,
   ProgressiveHintsSection,
 } from "@/components/review/context-panel/progressive-hints"
 import { ScenarioOverviewSection } from "@/components/review/context-panel/scenario-overview"
-import { ThreatModelSection } from "@/components/review/context-panel/threat-model"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { AsyncSlice } from "@/types/arena-session"
@@ -190,8 +188,6 @@ export function ChallengeContextPanel({
       >
         <CustomChallengeShare challenge={challenge} />
         <ScenarioOverviewSection challenge={challenge} />
-        <ThreatModelSection challenge={challenge} />
-        <DefectTargetSection challenge={challenge} />
         <ProgressiveHintsSection
           tiers={tiers}
           unlockedTiers={unlockedTiers}

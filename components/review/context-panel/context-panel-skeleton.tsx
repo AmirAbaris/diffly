@@ -17,14 +17,6 @@ export function ChallengeContextPanelSkeleton({
         <Skeleton className="h-24 w-full rounded-lg" />
       </div>
       <div className="flex flex-col gap-2">
-        <Skeleton className="h-5 w-40" />
-        <Skeleton className="h-20 w-full rounded-lg" />
-      </div>
-      <div className="flex flex-col gap-2">
-        <Skeleton className="h-5 w-32" />
-        <Skeleton className="h-16 w-full rounded-lg" />
-      </div>
-      <div className="flex flex-col gap-2">
         <Skeleton className="h-5 w-44" />
         <Skeleton className="h-32 w-full rounded-lg" />
       </div>
