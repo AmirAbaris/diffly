@@ -1,5 +1,26 @@
-export const LANDING_INTRO =
-  "AI coding agents write pull requests fast. Diffly trains developers to catch the subtle bugs, race conditions, and security flaws before merge."
+import { enMessages } from "@/lib/i18n/messages/en"
+
+export const LANDING_INTRO = enMessages.landing.intro
+
+export type LandingHeroCopy = {
+  readonly intro: string
+  readonly primaryCta: string
+  readonly secondaryCta: string
+  readonly challengeOne: string
+  readonly challengeOther: string
+  readonly languageOne: string
+  readonly languageOther: string
+}
+
+const DEFAULT_COPY: LandingHeroCopy = {
+  intro: enMessages.landing.intro,
+  primaryCta: enMessages.landing.primaryCta,
+  secondaryCta: enMessages.landing.secondaryCta,
+  challengeOne: enMessages.landing.challengeOne,
+  challengeOther: enMessages.landing.challengeOther,
+  languageOne: enMessages.landing.languageOne,
+  languageOther: enMessages.landing.languageOther,
+}
 
 export type LandingCta = {
   readonly id: string
@@ -16,35 +37,39 @@ export type LandingHero = {
   readonly credibility?: string
 }
 
-function quantity(count: number, singular: string): string {
-  const noun = count === 1 ? singular : `${singular}s`
-
-  return `${count} ${noun}`
+function quantity(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`
 }
 
-function formatCredibility(input: {
-  readonly challengeCount: number
-  readonly languageCount: number
-}): string {
-  return `${quantity(input.challengeCount, "challenge")} · ${quantity(input.languageCount, "language")} · MIT`
+function formatCredibility(
+  input: {
+    readonly challengeCount: number
+    readonly languageCount: number
+  },
+  copy: LandingHeroCopy
+): string {
+  return `${quantity(input.challengeCount, copy.challengeOne, copy.challengeOther)} · ${quantity(input.languageCount, copy.languageOne, copy.languageOther)} · MIT`
 }
 
 export function buildLandingHero(input: {
   readonly challengeCount: number
   readonly languageCount: number
+  readonly copy?: LandingHeroCopy
 }): LandingHero {
+  const copy = input.copy ?? DEFAULT_COPY
+
   return {
-    intro: LANDING_INTRO,
+    intro: copy.intro,
     primaryCta: {
       id: "challenges",
-      label: "Enter the arena",
+      label: copy.primaryCta,
       href: "/challenges",
     },
     secondaryCta: {
       id: "coach",
-      label: "Agent Coach",
+      label: copy.secondaryCta,
       href: "/coach",
     },
-    credibility: formatCredibility(input),
+    credibility: formatCredibility(input, copy),
   }
 }

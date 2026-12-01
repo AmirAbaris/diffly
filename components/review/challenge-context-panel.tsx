@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { ChevronDown, ChevronUp } from "lucide-react"
+import { ChallengeEnglishZone } from "@/components/i18n/challenge-english-zone"
 import { CustomChallengeShare } from "@/components/review/context-panel/custom-challenge-share"
 import { DefectTargetSection } from "@/components/review/context-panel/defect-target"
 import { EnvironmentSpecsSection } from "@/components/review/context-panel/environment-specs"
@@ -153,7 +154,7 @@ export function ChallengeContextPanel({
     }, [apiHints])
 
   return (
-    <div
+    <ChallengeEnglishZone
       data-testid="challenge-context-panel"
       className={cn("flex flex-col gap-6 p-4 sm:p-6", className)}
     >
@@ -202,6 +203,6 @@ export function ChallengeContextPanel({
         />
         <EnvironmentSpecsSection challenge={challenge} />
       </div>
-    </div>
+    </ChallengeEnglishZone>
   )
 }

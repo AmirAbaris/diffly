@@ -5,6 +5,7 @@ import { CheckCircle2, LogOut } from "lucide-react"
 import { AccountAuthEmpty } from "@/components/account/account-auth-empty"
 import { AccountShell } from "@/components/account/account-shell"
 import { SettingsAIConnectionCard } from "@/components/account/settings-gemini-card"
+import { SettingsLanguageCard } from "@/components/account/settings-language-card"
 import { SettingsTimezoneCard } from "@/components/account/settings-timezone-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -19,6 +20,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useAuth, type AuthUser } from "@/hooks/use-auth"
 import { useAuthProviders } from "@/hooks/use-auth-providers"
 import { toast } from "@/hooks/use-toast"
+import { useLocale } from "@/hooks/use-ui-locale"
 
 const GITHUB_CONNECT_HREF = "/api/auth/github/login?next=/settings"
 
@@ -165,14 +167,17 @@ function SettingsAuthenticatedAccountCards({
 
 export function SettingsView() {
   const { user, isAuthenticated, isLoading: authLoading, logout } = useAuth()
+  const { t } = useLocale()
 
   return (
     <AccountShell
-      title="Settings"
-      description="Manage AI & Agent connections, timezone preferences, connected OAuth providers, and your session."
+      title={t("settings.title")}
+      description={t("settings.description")}
     >
       <div data-testid="settings-view" className="flex flex-col gap-6">
         <SettingsAIConnectionCard />
+
+        <SettingsLanguageCard />
 
         <SettingsTimezoneCard />
 
