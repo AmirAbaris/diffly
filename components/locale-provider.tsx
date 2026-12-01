@@ -7,8 +7,8 @@ import {
   useUiLocale,
   type LocaleApi,
 } from "@/hooks/use-ui-locale"
-import { readUiLocaleCookie, type UiLocale } from "@/lib/i18n/locale"
-import { setUiLocale, syncLocaleDocument } from "@/lib/i18n/locale-store"
+import type { UiLocale } from "@/lib/i18n/locale"
+import { hydrateUiLocaleFromCookie, setUiLocale } from "@/lib/i18n/locale-store"
 import { translate } from "@/lib/i18n/translate"
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
@@ -16,7 +16,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter()
 
   React.useLayoutEffect(() => {
-    syncLocaleDocument(readUiLocaleCookie(document.cookie))
+    hydrateUiLocaleFromCookie()
   }, [])
 
   const setLocale = React.useCallback(

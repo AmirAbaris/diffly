@@ -36,14 +36,17 @@ export function syncLocaleDocument(locale: UiLocale): void {
   document.documentElement.dir = meta.dir
 }
 
-export function setUiLocale(locale: UiLocale): boolean {
-  const current = readUiLocaleCookie(document.cookie)
+export function hydrateUiLocaleFromCookie(): void {
+  syncLocaleDocument(readClientUiLocale())
+  emitLocaleChange()
+}
 
-  if (current === locale) return false
+export function setUiLocale(locale: UiLocale): boolean {
+  const current = readClientUiLocale()
 
   document.cookie = serializeUiLocaleCookie(locale)
   syncLocaleDocument(locale)
   emitLocaleChange()
 
-  return true
+  return current !== locale
 }

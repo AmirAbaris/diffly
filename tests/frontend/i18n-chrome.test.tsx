@@ -48,4 +48,24 @@ describe("LanguageSwitcher", () => {
       "on"
     )
   })
+
+  it("hydrates React locale state from an existing cookie", async () => {
+    document.cookie = `${UI_LOCALE_COOKIE}=fa`
+    document.documentElement.lang = "en"
+    document.documentElement.dir = "ltr"
+
+    const { hydrateUiLocaleFromCookie } = await import(
+      "@/lib/i18n/locale-store"
+    )
+
+    render(<LanguageSwitcher labels="short" />)
+    hydrateUiLocaleFromCookie()
+
+    expect(screen.getByTestId("language-option-fa")).toHaveAttribute(
+      "data-state",
+      "on"
+    )
+    expect(document.documentElement.lang).toBe("fa")
+    expect(document.documentElement.dir).toBe("rtl")
+  })
 })
