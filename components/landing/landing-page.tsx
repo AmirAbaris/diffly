@@ -1,145 +1,59 @@
-"use client"
-
-import * as React from "react"
-import { InteractiveDiffSandbox } from "@/components/landing/interactive-diff-sandbox"
-import { LandingTaxonomyGrid } from "@/components/landing/landing-taxonomy-grid"
-import { ReactiveShaderStage } from "@/components/landing/reactive-shader-stage"
-import {
-  evaluateSandboxSelection,
-  toggleSandboxLine,
-  type SandboxScenario,
-  type ScenarioId,
-} from "@/lib/landing/sandbox-engine"
-import { LANDING_SANDBOX_SCENARIOS } from "@/lib/landing/scenarios"
-import {
-  createShaderSignalBridge,
-  type ShaderMachinePhase,
-  type ShaderSignalBridge,
-} from "@/lib/landing/shader-signal-bridge"
+import Link from "next/link"
+import { DifflyLogo } from "@/components/brand/diffly-logo"
+import { Badge } from "@/components/ui/badge"
+import { LANDING_INTRO, type LandingFact } from "@/lib/landing/facts"
 
 export interface LandingPageProps {
-  readonly scenarios?: readonly [SandboxScenario, ...SandboxScenario[]]
-  readonly defaultScenarioId?: ScenarioId
+  readonly facts: readonly LandingFact[]
 }
 
-export function LandingPage({
-  scenarios = LANDING_SANDBOX_SCENARIOS,
-  defaultScenarioId,
-}: LandingPageProps) {
-  const [bridge] = React.useState<ShaderSignalBridge>(() =>
-    createShaderSignalBridge()
-  )
+function isExternalHref(href: string): boolean {
+  return href.startsWith("https://") || href.startsWith("http://")
+}
 
-  const [activeScenarioId, setActiveScenarioId] = React.useState<ScenarioId>(
-    defaultScenarioId ?? scenarios[0].id
-  )
-  const [flaggedByScenario, setFlaggedByScenario] = React.useState<
-    Readonly<Record<string, ReadonlySet<number>>>
-  >({})
-  const [activePhase, setActivePhase] =
-    React.useState<ShaderMachinePhase>("idle-scan")
-
-  const activeScenario = React.useMemo(() => {
-    return (
-      scenarios.find((scenario) => scenario.id === activeScenarioId) ??
-      scenarios[0]
-    )
-  }, [activeScenarioId, scenarios])
-
-  const flaggedLineNumbers = React.useMemo(() => {
-    return flaggedByScenario[activeScenario.id] ?? new Set<number>()
-  }, [activeScenario.id, flaggedByScenario])
-
-  const readout = React.useMemo(() => {
-    return evaluateSandboxSelection(activeScenario, flaggedLineNumbers)
-  }, [activeScenario, flaggedLineNumbers])
-
-  React.useEffect(() => {
-    return bridge.subscribePhase((nextPhase) => {
-      setActivePhase(nextPhase)
-    })
-  }, [bridge])
-
-  function handleSelectScenario(nextId: ScenarioId) {
-    setActiveScenarioId(nextId)
-    const nextScenario =
-      scenarios.find((scenario) => scenario.id === nextId) ?? scenarios[0]
-    const nextFlags = flaggedByScenario[nextScenario.id] ?? new Set<number>()
-    const nextReadout = evaluateSandboxSelection(nextScenario, nextFlags)
-    const completionRatio =
-      nextReadout.totalDefects > 0
-        ? nextReadout.detectedDefects / nextReadout.totalDefects
-        : 0
-
-    bridge.syncScenarioState(completionRatio, nextReadout.isScenarioSolved)
-  }
-
-  function handleToggleLine(lineNumber: number, rowNormalizedY: number) {
-    const transition = toggleSandboxLine(
-      activeScenario,
-      flaggedLineNumbers,
-      lineNumber
-    )
-
-    setFlaggedByScenario((prev) => ({
-      ...prev,
-      [activeScenario.id]: transition.nextFlaggedLines,
-    }))
-
-    const completionRatio =
-      transition.readout.totalDefects > 0
-        ? transition.readout.detectedDefects / transition.readout.totalDefects
-        : 0
-
-    bridge.setCompletionRatio(
-      transition.readout.isScenarioSolved ? 1 : completionRatio
-    )
-    bridge.emitImpulse(
-      transition.verdict,
-      rowNormalizedY,
-      transition.severityWeight,
-      transition.readout.isScenarioSolved
-    )
-  }
-
-  function handleResetScenario() {
-    setFlaggedByScenario((prev) => ({
-      ...prev,
-      [activeScenario.id]: new Set<number>(),
-    }))
-    bridge.syncScenarioState(0, false)
-  }
-
+export function LandingPage({ facts }: LandingPageProps) {
   return (
-    <main data-testid="diffly-landing-page" className="flex flex-col">
-      <section
-        aria-label="Interactive Code Review Arena Showcase"
-        className="border-b border-border"
-      >
-        <div className="mx-auto grid max-w-6xl grid-cols-1 border-x border-border lg:grid-cols-12">
-          <div className="h-full lg:col-span-5">
-            <ReactiveShaderStage
-              bridge={bridge}
-              readout={readout}
-              activePhase={activePhase}
-            />
-          </div>
-
-          <div className="h-full lg:col-span-7">
-            <InteractiveDiffSandbox
-              scenarios={scenarios}
-              activeScenario={activeScenario}
-              flaggedLineNumbers={flaggedLineNumbers}
-              readout={readout}
-              onSelectScenario={handleSelectScenario}
-              onToggleLine={handleToggleLine}
-              onResetScenario={handleResetScenario}
-            />
-          </div>
+    <main
+      data-testid="diffly-landing-page"
+      className="flex min-h-full w-full flex-1 items-center px-4 sm:px-6"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="flex max-w-2xl flex-col items-start gap-8 py-16 sm:py-24">
+          <DifflyLogo className="size-8 text-muted-foreground" />
+          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+            Open-source code review arena
+          </p>
+          <h1 className="font-pixel text-6xl leading-none text-balance text-foreground sm:text-7xl lg:text-8xl">
+            Diffly
+          </h1>
+          <p className="text-pretty text-muted-foreground">{LANDING_INTRO}</p>
+          <ul className="flex flex-wrap gap-2">
+            {facts.map((fact) => (
+              <li key={fact.id}>
+                {fact.href ? (
+                  <Badge variant="outline" asChild className="rounded-full">
+                    {isExternalHref(fact.href) ? (
+                      <a
+                        href={fact.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {fact.label}
+                      </a>
+                    ) : (
+                      <Link href={fact.href}>{fact.label}</Link>
+                    )}
+                  </Badge>
+                ) : (
+                  <Badge variant="outline" className="rounded-full">
+                    {fact.label}
+                  </Badge>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
-
-      <LandingTaxonomyGrid />
+      </div>
     </main>
   )
 }
