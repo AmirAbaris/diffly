@@ -1,0 +1,6 @@
+name: Diffly CodeQL config
+
+# Challenge bundles under content/challenges/ are intentionally vulnerable
+# training snippets. Diffly never executes them (see SECURITY.md).
+paths-ignore:
+  - content/challenges/**

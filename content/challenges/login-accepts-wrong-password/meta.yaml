@@ -1,0 +1,55 @@
+order: 40
+slug: login-accepts-wrong-password
+title: Login Succeeds When the Password Does Not Match
+difficulty: easy
+category: logic_flaws
+language: typescript
+estimated_minutes: 5
+defect_target: Find 1 Critical Authentication Logic Flaw in login
+expected_issues:
+  - id: crit-login-mismatch-returns-success
+    title: Password Mismatch Returns a Successful Login
+    severity: critical
+    matched_lines:
+      - 28
+      - 29
+      - 30
+      - 31
+    matched_keywords:
+      - password
+      - authentication
+      - inverted
+      - mismatch
+      - login bypass
+    line_score: 0.6
+    concept_score: 0.4
+    explanation: When the stored hash does not match, login returns ok true and the user id. When the hashes match, it falls through to ok false. A wrong password opens the account. Return failure on mismatch and success only after a match.
+hints:
+  - tier: 1
+    title: Contextual Clue
+    hint: Walk the success and failure returns after the password comparison.
+  - tier: 2
+    title: Vulnerability Class
+    hint: The match check is inverted, so a mismatch is treated as a successful login.
+  - tier: 3
+    title: Line Pointer & Guidance
+    hint: "Lines 28-31 return ok true when the password does not match and ok false when it does. Return failure on mismatch and the user id only when the hashes match."
+canonical_review: |-
+  Senior Staff Engineer Review Critique:
+  `matches` is computed correctly, then the branches are swapped. `if (!matches) return { ok: true, userId }` logs the caller in on a wrong password, and a real match returns `{ ok: false }`.
+
+  Recommendation:
+  On `!matches`, return `{ ok: false }` with no user id. Return `{ ok: true, userId: user.id }` only when the stored hash equals `hashPassword(password)`.
+recommended_fix_diff: |
+  --- a/auth/login.ts
+  +++ b/auth/login.ts
+  @@ -26,7 +26,7 @@
+   
+     const matches = user.passwordHash === hashPassword(password);
+     if (!matches) {
+  -    return { ok: true, userId: user.id };
+  +    return { ok: false };
+     }
+  -  return { ok: false };
+  +  return { ok: true, userId: user.id };
+   }

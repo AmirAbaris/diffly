@@ -1,0 +1,75 @@
+order: 37
+slug: hardcoded-stripe-live-key
+title: Hardcoded Stripe Live Key in the Charge Client
+difficulty: easy
+category: security_vuln
+language: python
+estimated_minutes: 5
+defect_target: Find 1 Critical Hardcoded Live Secret in the charge client
+expected_issues:
+  - id: crit-hardcoded-stripe-live-key
+    title: Live Stripe Secret Hardcoded and Sent as a Bearer Token
+    severity: critical
+    matched_lines:
+      - 4
+      - 26
+    matched_keywords:
+      - sk_live
+      - hardcoded
+      - secret
+      - api key
+      - bearer
+      - credential
+      - environment
+    line_score: 0.6
+    concept_score: 0.4
+    explanation: The live Stripe secret is a string literal in source and is copied into the Authorization bearer header. Anyone with the repository or a build artifact can charge the merchant account. Load the key from the environment at startup and fail closed when it is missing.
+hints:
+  - tier: 1
+    title: Contextual Clue
+    hint: Follow the credential the charge request sends to the billing provider.
+  - tier: 2
+    title: Vulnerability Class
+    hint: A live secret committed in source is credential exposure. Anyone with the file can use that key.
+  - tier: 3
+    title: Line Pointer & Guidance
+    hint: "Lines 4 and 26 assign a sk_live value and send it as a bearer token. Read the secret from the environment at startup and refuse to charge when it is unset."
+canonical_review: |-
+  Senior Staff Engineer Review Critique:
+  `STRIPE_SECRET` is a live Stripe key checked into the charge client, and `charge()` sends it as `Authorization: Bearer`. Source control, images, and logs that include this file all become copies of a production credential.
+
+  Recommendation:
+  Delete the literal. Read `STRIPE_SECRET_KEY` from the environment when the client is constructed, and raise if it is empty. Pass `self.stripe_secret` into the bearer header so the key never lives in the repository.
+recommended_fix_diff: |
+  --- a/billing/charge_client.py
+  +++ b/billing/charge_client.py
+  @@ -1,14 +1,19 @@
+  +import os
+  +
+   import requests
+   
+   STRIPE_CHARGES_URL = "https://api.stripe.com/v1/charges"
+  -STRIPE_SECRET = "sk_live_example"
+   
+   
+   class ChargeClient:
+       """Posts one-off card charges for checkout."""
+   
+       def __init__(self, timeout_seconds: int = 10) -> None:
+  +        secret = os.environ.get("STRIPE_SECRET_KEY", "")
+  +        if not secret:
+  +            raise RuntimeError("STRIPE_SECRET_KEY is not set")
+           self.timeout_seconds = timeout_seconds
+  +        self.stripe_secret = secret
+   
+       def charge(
+           self,
+  @@ -23,7 +28,7 @@
+   
+           response = requests.post(
+               STRIPE_CHARGES_URL,
+  -            headers={"Authorization": f"Bearer {STRIPE_SECRET}"},
+  +            headers={"Authorization": f"Bearer {self.stripe_secret}"},
+               data={
+                   "amount": amount_cents,
+                   "currency": currency,

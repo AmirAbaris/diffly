@@ -749,11 +749,20 @@ def test_list_challenges_pagination_and_total_count_header(
     assert page3.status_code == 200
     assert int(page3.headers["x-total-count"]) == total_seeded
     page3_items = page3.json()
-    assert len(page3_items) == total_seeded - 24
+    assert len(page3_items) == min(12, total_seeded - 24)
 
-    combined_slugs = [
-        item["slug"] for item in (page1_items + page2_items + page3_items)
-    ]
+    collected = page1_items + page2_items + page3_items
+    offset = 36
+    while len(collected) < total_seeded:
+        page = client.get(f"/api/challenges?limit=12&offset={offset}")
+        assert page.status_code == 200
+        assert int(page.headers["x-total-count"]) == total_seeded
+        items = page.json()
+        assert len(items) == min(12, total_seeded - offset)
+        collected.extend(items)
+        offset += 12
+
+    combined_slugs = [item["slug"] for item in collected]
     assert len(combined_slugs) == len(set(combined_slugs)) == total_seeded
 
     # Filtered pagination reports total matching subset in X-Total-Count
