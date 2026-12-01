@@ -1,0 +1,18 @@
+---
+description: pstack per-role model choices (overrides skill defaults)
+alwaysApply: true
+---
+# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
+# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
+# Cloud and hosted agents do not have ~/.cursor/rules. When that file is missing, these lines are the pstack model rule. When the home file exists, it wins.
+# defaults: 3
+# budget: medium (high reasoning)
+feature, refactoring: gemini-4-neon-high
+bug-fix: gemini-4-neon-high
+perf-issue: claude-sonnet-5-5-high
+hillclimb: muse-wonder-1.0-high
+judgment and prose: grok-4.7-high
+arena runners: claude-sonnet-5-5-high, grok-4.7-high
+arena cross-judge pool: claude-sonnet-5-5-high, grok-4.7-high
+swarm workers: grok-4.7-high
+interrogate reviewers: claude-sonnet-5-5-high
