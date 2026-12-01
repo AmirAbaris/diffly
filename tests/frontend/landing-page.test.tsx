@@ -1,10 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { LandingPage } from "@/components/landing/landing-page"
-import {
-  buildLandingHero,
-  landingCopyForLocale,
-} from "@/lib/landing/hero"
+import { buildLandingHero, landingCopyForLocale } from "@/lib/landing/hero"
 
 const INTRO =
   "AI coding agents write pull requests fast. Diffly trains developers to catch the subtle bugs, race conditions, and security flaws before merge."

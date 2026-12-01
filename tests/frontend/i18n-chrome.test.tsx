@@ -54,9 +54,8 @@ describe("LanguageSwitcher", () => {
     document.documentElement.lang = "en"
     document.documentElement.dir = "ltr"
 
-    const { hydrateUiLocaleFromCookie } = await import(
-      "@/lib/i18n/locale-store"
-    )
+    const { hydrateUiLocaleFromCookie } =
+      await import("@/lib/i18n/locale-store")
 
     render(<LanguageSwitcher labels="short" />)
     hydrateUiLocaleFromCookie()

@@ -14,7 +14,8 @@ export const faMessages = {
     languageDescription:
       "زبان منوها و تنظیمات را انتخاب کنید. متن چالش، کد، و بازبینی‌ها انگلیسی می‌مانند.",
     languageUpdatedTitle: "زبان به‌روز شد",
-    languageUpdatedDescription: "رابط کاربری اکنون از {language} استفاده می‌کند.",
+    languageUpdatedDescription:
+      "رابط کاربری اکنون از {language} استفاده می‌کند.",
   },
   landing: {
     intro:

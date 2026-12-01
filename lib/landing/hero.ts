@@ -44,11 +44,7 @@ export type LandingHero = {
   readonly opensInNewTab: string
 }
 
-function quantityNoun(
-  count: number,
-  singular: string,
-  plural: string
-): string {
+function quantityNoun(count: number, singular: string, plural: string): string {
   return count === 1 ? singular : plural
 }
 
@@ -63,11 +59,7 @@ function formatCredibility(
     .replaceAll("{challengeCount}", String(input.challengeCount))
     .replaceAll(
       "{challengeNoun}",
-      quantityNoun(
-        input.challengeCount,
-        copy.challengeOne,
-        copy.challengeOther
-      )
+      quantityNoun(input.challengeCount, copy.challengeOne, copy.challengeOther)
     )
     .replaceAll("{languageCount}", String(input.languageCount))
     .replaceAll(
