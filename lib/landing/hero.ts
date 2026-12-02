@@ -1,3 +1,5 @@
+import { LANDING_TAGLINE } from "@/lib/landing/content"
+
 export const LANDING_INTRO =
   "AI coding agents write pull requests fast. Diffly trains developers to catch the subtle bugs, race conditions, and security flaws before merge."
 
@@ -35,6 +37,7 @@ export function buildLandingHero(input: {
 }): LandingHero {
   return {
     intro: LANDING_INTRO,
+    tagline: LANDING_TAGLINE,
     primaryCta: {
       id: "challenges",
       label: "Enter the arena",

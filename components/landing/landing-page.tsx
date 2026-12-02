@@ -1,5 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { LandingPillars } from "@/components/landing/landing-pillars"
+import { LandingPreviewPanel } from "@/components/landing/landing-preview-panel"
 import type { LandingCta, LandingHero } from "@/lib/landing/hero"
 
 export interface LandingPageProps {
@@ -39,30 +41,42 @@ export function LandingPage({ hero }: LandingPageProps) {
   return (
     <main
       data-testid="diffly-landing-page"
-      className="flex min-h-full w-full flex-1 items-center px-4 sm:px-6"
+      className="flex min-h-full w-full flex-1 justify-center px-4 pb-16 sm:px-6 sm:pb-24"
     >
-      <div className="mx-auto w-full max-w-6xl">
-        <div className="flex max-w-2xl flex-col items-start gap-6 py-16 sm:gap-8 sm:py-24">
-          <h1 className="font-pixel text-6xl leading-none text-balance text-foreground sm:text-7xl lg:text-8xl">
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-10 py-14 text-center sm:max-w-2xl sm:gap-12 sm:py-20">
+        <header className="flex flex-col items-center gap-4 sm:gap-5">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+            Code review arena
+          </p>
+          <h1 className="font-pixel text-5xl leading-none text-balance text-foreground sm:text-6xl lg:text-7xl">
             Diffly
           </h1>
           {hero.tagline ? (
-            <p className="text-pretty text-muted-foreground">{hero.tagline}</p>
+            <p className="max-w-md text-base font-medium text-pretty text-foreground sm:text-lg">
+              {hero.tagline}
+            </p>
           ) : null}
-          <p className="text-pretty text-muted-foreground">{hero.intro}</p>
-          <div className="flex flex-col items-start gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <HeroCta cta={hero.primaryCta} variant="default" />
-              {hero.secondaryCta ? (
-                <HeroCta cta={hero.secondaryCta} variant="outline" />
-              ) : null}
-            </div>
-            {hero.credibility ? (
-              <p className="text-sm text-muted-foreground tabular-nums">
-                {hero.credibility}
-              </p>
+          <p className="max-w-lg text-pretty text-muted-foreground">
+            {hero.intro}
+          </p>
+        </header>
+
+        <LandingPreviewPanel />
+
+        <LandingPillars />
+
+        <div className="flex w-full flex-col items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <HeroCta cta={hero.primaryCta} variant="default" />
+            {hero.secondaryCta ? (
+              <HeroCta cta={hero.secondaryCta} variant="outline" />
             ) : null}
           </div>
+          {hero.credibility ? (
+            <p className="text-sm text-muted-foreground tabular-nums">
+              {hero.credibility}
+            </p>
+          ) : null}
         </div>
       </div>
     </main>
