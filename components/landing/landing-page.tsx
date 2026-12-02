@@ -45,7 +45,7 @@ export function LandingPage({ hero }: LandingPageProps) {
     >
       <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-10 py-14 text-center sm:max-w-2xl sm:gap-12 sm:py-20">
         <header className="flex flex-col items-center gap-4 sm:gap-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
             Code review arena
           </p>
           <h1 className="font-pixel text-5xl leading-none text-balance text-foreground sm:text-6xl lg:text-7xl">

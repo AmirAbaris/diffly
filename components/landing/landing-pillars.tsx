@@ -13,10 +13,10 @@ export function LandingPillars() {
       <ul className="flex w-full flex-col divide-y divide-border/60 border-y border-border/60">
         {LANDING_PILLARS.map((pillar) => (
           <li key={pillar.id} className="flex flex-col gap-2 py-5 text-center">
-            <h3 className="text-sm font-medium tracking-tight text-foreground text-balance">
+            <h3 className="text-sm font-medium tracking-tight text-balance text-foreground">
               {pillar.title}
             </h3>
-            <p className="mx-auto max-w-md text-pretty text-sm text-muted-foreground">
+            <p className="mx-auto max-w-md text-sm text-pretty text-muted-foreground">
               {pillar.body}
             </p>
           </li>

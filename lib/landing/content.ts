@@ -34,7 +34,11 @@ export const LANDING_PILLARS: readonly LandingPillar[] = [
 export const LANDING_PREVIEW_LINES: readonly LandingPreviewLine[] = [
   { kind: "context", lineNumber: 41, text: "  await mutex.acquire()" },
   { kind: "removed", lineNumber: 42, text: "-  const user = getCachedUser()" },
-  { kind: "added", lineNumber: 42, text: "+  const user = cache.get(id) ?? fetchUser(id)" },
+  {
+    kind: "added",
+    lineNumber: 42,
+    text: "+  const user = cache.get(id) ?? fetchUser(id)",
+  },
   { kind: "context", lineNumber: 43, text: "  await transfer(user, amount)" },
   { kind: "marker", text: "Would you block this hunk?" },
 ] as const

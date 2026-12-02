@@ -39,7 +39,9 @@ function PreviewLine({ line }: { readonly line: LandingPreviewLine }) {
       >
         {line.lineNumber}
       </span>
-      <code className="min-w-0 flex-1 break-all whitespace-pre">{line.text}</code>
+      <code className="min-w-0 flex-1 break-all whitespace-pre">
+        {line.text}
+      </code>
     </div>
   )
 }
