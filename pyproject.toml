@@ -27,7 +27,7 @@ dependencies = [
     "psycopg2-binary>=2.9.13; sys_platform != 'win32'",
     "asyncpg>=0.29.0",
     "httpx>=0.29.0",
-    "scalar-fastapi>=1.9.0",
+    "scalar-fastapi>=1.13.2",
     "pyjwt>=2.8.0",
     "bcrypt>=4.0.0",
     "pyyaml>=6.0.4",
