@@ -29,7 +29,7 @@ dependencies = [
     "httpx>=0.29.0",
     "scalar-fastapi>=1.13.2",
     "pyjwt>=2.8.0",
-    "bcrypt>=4.0.0",
+    "bcrypt>=5.1.0",
     "pyyaml>=6.0.4",
     "alembic>=1.20.1",
 ]
